@@ -48,19 +48,13 @@ import {
   CheckIcon,
   CircleAlertIcon,
   CircleCheckIcon,
-  CircleDashedIcon,
-  CircleDotDashedIcon,
   FolderGit2Icon,
   GitBranchIcon,
-  MessageCircleQuestionIcon,
   PinIcon,
   PinOffIcon,
-  ShieldQuestionIcon,
   SquarePenIcon,
   TerminalIcon,
   Undo2Icon,
-  UnplugIcon,
-  UserRoundIcon,
   XIcon,
 } from "lucide-react";
 import {
@@ -662,23 +656,6 @@ const dropVerbBadge: Record<SidebarDropVerb, ReactNode> = {
   ),
 };
 
-const TOP_STATUS_ICONS = {
-  connection: UnplugIcon,
-  working: CircleDashedIcon,
-  waiting: CircleDotDashedIcon,
-  input: MessageCircleQuestionIcon,
-  request: UserRoundIcon,
-  approval: ShieldQuestionIcon,
-  failed: CircleAlertIcon,
-  done: CircleCheckIcon,
-  woke: AlarmClockIcon,
-} as const;
-
-function TopStatusIcon(props: { icon: keyof typeof TOP_STATUS_ICONS; className: string }) {
-  const Icon = TOP_STATUS_ICONS[props.icon];
-  return <Icon aria-hidden className={cn("shrink-0", props.className)} />;
-}
-
 type SidebarThreadRowProps = {
   thread: SidebarThreadSummary;
   // "folder" is a one-line row inside a boring sidebar project folder;
@@ -947,55 +924,55 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
               : thread.goal?.status === "active"
                 ? gt({ context: "thread status: working on a goal" })`Goal`
                 : gt({ context: "thread status" })`Working`,
-          icon: "working" as const,
+          kind: "working" as const,
           className: "text-info-foreground",
         }
       : status === "waiting"
         ? {
             label: gt({ context: "thread status" })`Waiting`,
-            icon: "waiting" as const,
+            kind: "waiting" as const,
             className: "text-muted-foreground",
           }
         : status === "approval"
           ? {
               label: gt({ context: "thread status: needs approval" })`Approval`,
-              icon: "approval" as const,
+              kind: "approval" as const,
               className: "text-warning-foreground",
             }
           : status === "input"
             ? {
                 label: gt({ context: "thread status: needs user input" })`Input`,
-                icon: "input" as const,
+                kind: "input" as const,
                 className: "text-indigo-600 dark:text-indigo-300",
               }
             : status === "request"
               ? {
                   label: gt({ context: "thread status: guest request" })`Request`,
-                  icon: "request" as const,
+                  kind: "request" as const,
                   className: "text-guest-foreground",
                 }
               : status === "limited"
                 ? {
                     label: gt({ context: "thread status: usage limited" })`Limited`,
-                    icon: "failed" as const,
+                    kind: "failed" as const,
                     className: "text-warning-foreground",
                   }
                 : status === "failed"
                   ? {
                       label: gt({ context: "thread status" })`Failed`,
-                      icon: "failed" as const,
+                      kind: "failed" as const,
                       className: "text-error-foreground",
                     }
                   : isWoke
                     ? {
                         label: gt({ context: "thread status: woke from snooze" })`Woke`,
-                        icon: "woke" as const,
+                        kind: "woke" as const,
                         className: "text-warning-foreground",
                       }
                     : isUnread
                       ? {
                           label: gt({ context: "thread status" })`Done`,
-                          icon: "done" as const,
+                          kind: "done" as const,
                           className: "text-success-foreground",
                         }
                       : null;
@@ -1008,11 +985,11 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
               : status === "reconnecting"
                 ? gt`Reconnecting`
                 : gt`Offline`,
-          icon: "connection" as const,
+          kind: "connection" as const,
           className: "text-muted-foreground",
         }
       : runStatus;
-  const isWokeStatus = topStatus?.icon === "woke";
+  const isWokeStatus = topStatus?.kind === "woke";
 
   const branchMismatch = resolveLocalCheckoutBranchMismatch({
     effectiveEnvMode: thread.worktreePath === null ? "local" : "worktree",
@@ -1513,7 +1490,6 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
               topStatus.className,
             )}
           >
-            <AlarmClockIcon aria-hidden className="size-4 shrink-0" />
             <span role="status">{topStatus.label}</span>
           </button>
         }
@@ -1525,7 +1501,6 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
       />
     ) : (
       <span className={cn("inline-flex items-center gap-1 font-medium", topStatus.className)}>
-        <TopStatusIcon icon={topStatus.icon} className="size-4" />
         {/* Not a live region: a collapsed sidebar is inert, so
             BackgroundThreadAnnouncer and the open thread's
             timeline speak status changes instead. */}
@@ -1575,7 +1550,6 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
               sidebarRowItemFlexClassName(token, titleStretches),
             )}
           >
-            {environmentIcon}
             <span className="min-w-0 truncate" dir={textDirection(props.environmentLabel)}>
               {props.environmentLabel}
             </span>
@@ -1926,7 +1900,6 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
                           onClick={handleAcknowledgeWokeClick}
                           className="inline-flex cursor-pointer items-center gap-1 rounded-sm text-xs font-medium text-warning-foreground outline-none hover:underline focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                         >
-                          <AlarmClockIcon aria-hidden className="size-3" />
                           <span role="status">
                             <T context="thread status: woke from snooze">Woke</T>
                           </span>
@@ -1939,16 +1912,14 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
                       }
                     />
                   ) : inFolder && topStatus ? (
-                    // Folder rows have no status line, so the status takes the time slot.
-                    // Outline rows keep the room for the title and show the icon alone.
+                    // Folder and outline rows have no status line, so the status takes the time slot.
                     <span
                       className={cn(
                         "inline-flex items-center gap-1 text-xs font-medium",
                         topStatus.className,
                       )}
                     >
-                      <TopStatusIcon icon={topStatus.icon} className="size-3" />
-                      {outline ? null : topStatus.label}
+                      {topStatus.label}
                     </span>
                   ) : outline ? null : (
                     <span className="text-xs">
