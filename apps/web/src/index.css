@@ -2868,3 +2868,31 @@ code {
 .messages-timeline-scroll:focus-visible {
   outline: none;
 }
+
+/* t3code-anysphere: side panels show faded text at full strength. Each rule weighs one class
+   (scope in :where, match in :is), so it beats the faded utility by order while
+   hover and focus variants still win over these. */
+@layer utilities {
+  :where(
+    [data-workspace-area="sidebar"],
+    [data-workspace-area="details"],
+    [data-workspace-area="panel"],
+    [data-workspace-area="settings-nav"]
+  ) {
+    & :is([class^="text-foreground/"], [class*=" text-foreground/"]) {
+      color: var(--contrast-foreground);
+    }
+    & :is([class^="text-muted-foreground/"], [class*=" text-muted-foreground/"]) {
+      color: var(--contrast-muted-foreground);
+    }
+    & :is([class^="text-sidebar-foreground/"], [class*=" text-sidebar-foreground/"]) {
+      color: var(--contrast-sidebar-foreground);
+    }
+    & :is([class^="text-sidebar-muted-foreground/"], [class*=" text-sidebar-muted-foreground/"]) {
+      color: var(--contrast-sidebar-muted-foreground);
+    }
+    & :is([class^="text-secondary-label/"], [class*=" text-secondary-label/"]) {
+      color: var(--contrast-secondary-label);
+    }
+  }
+}

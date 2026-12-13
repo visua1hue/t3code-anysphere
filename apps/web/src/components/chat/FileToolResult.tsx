@@ -25,16 +25,14 @@ export function FileToolResultPath(props: {
       {slash >= 0 ? (
         <span
           className={cn(
-            "text-muted-foreground/70",
+            "text-muted-foreground",
             props.keepFileName && "min-w-0 truncate [direction:rtl]",
           )}
         >
           <bdi dir="ltr">{props.path.slice(0, slash + 1)}</bdi>
         </span>
       ) : null}
-      <span
-        className={cn("text-foreground/90", props.keepFileName && "max-w-full shrink-0 truncate")}
-      >
+      <span className={cn("text-foreground", props.keepFileName && "max-w-full shrink-0 truncate")}>
         {props.path.slice(slash + 1)}
       </span>
     </span>

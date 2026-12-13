@@ -2219,7 +2219,7 @@ function ContextCompactionTimelineRow({
       )}
       {row.failure ? (
         // oxlint-disable-next-line t3code/no-untranslated-copy -- separator before server-authored failure text
-        <span className="min-w-0 opacity-80">&middot; {row.failure}</span>
+        <span className="min-w-0">&middot; {row.failure}</span>
       ) : null}
     </span>
   );
@@ -2351,7 +2351,7 @@ function AttemptFoldTimelineRow({ row }: { row: Extract<TimelineRow, { kind: "at
         ) : (
           <ChevronRightIcon className="size-3.5 shrink-0 text-muted-foreground" />
         )}
-        <span className="text-xs font-medium text-foreground/80">
+        <span className="text-xs font-medium text-foreground">
           {row.label}
           {error ? ` · ${error}` : ""}
         </span>
