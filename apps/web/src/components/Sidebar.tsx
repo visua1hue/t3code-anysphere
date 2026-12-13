@@ -101,6 +101,8 @@ import {
 } from "@t3tools/client-runtime/state/runtime";
 import { isElectron } from "../env";
 import {
+  effectiveShortcutsForCommand,
+  formatShortcutLabel,
   resolveShortcutCommand,
   shortcutLabelForCommand,
   threadJumpCommandForIndex,
@@ -3495,8 +3497,12 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     openCommandPalette({ open: "new-thread-in" });
   };
 
+  // Prefer an unshifted binding (⌘N) over the first one found (⇧⌘O).
+  const chatNewShortcuts = effectiveShortcutsForCommand(keybindings, "chat.new");
+  const chatNewShortcut =
+    chatNewShortcuts.find((shortcut) => !shortcut.shiftKey) ?? chatNewShortcuts[0];
   const newThreadShortcutLabel =
-    shortcutLabelForCommand(keybindings, "chat.new") ??
+    (chatNewShortcut ? formatShortcutLabel(chatNewShortcut) : null) ??
     (shouldCreateNewThreadInCurrentProject(false, scopeGroups.length, projectGroups.length)
       ? shortcutLabelForCommand(keybindings, "chat.newLocal")
       : undefined);
