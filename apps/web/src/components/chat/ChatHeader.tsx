@@ -99,7 +99,7 @@ export const ChatHeader = memo(function ChatHeader({
   const projectGroupingSettings = useClientSettings(selectProjectGroupingSettings);
   const activeProjectName = activeProject
     ? activeProject.isScratch
-      ? gt`No project`
+      ? "..."
       : resolveProjectDisplayTitle(activeProject, projects, projectGroupingSettings)
     : undefined;
   const activeProjectCwd = activeProject?.workspaceRoot ?? null;
@@ -276,7 +276,9 @@ export const ChatHeader = memo(function ChatHeader({
   };
   const projectLabel = activeProject ? (
     <>
-      <ProjectFavicon project={activeProject} className="size-3.5" />
+      {activeProject.isScratch ? null : (
+        <ProjectFavicon project={activeProject} className="size-3.5" />
+      )}
       <MiddleTruncate
         data-slot="workspace-breadcrumb-text"
         value={activeProjectName ?? ""}

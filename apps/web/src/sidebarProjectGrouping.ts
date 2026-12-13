@@ -175,6 +175,9 @@ export function buildSidebarProjectSnapshots(
   },
   resolve: MessageResolver = m,
 ): SidebarProjectSnapshot[] {
+  // The shared grouping names the scratch project "No project"; the sidebar shows "...".
+  const scratchLabel = resolve(msg("No project"));
+  const unfiledLabel = "...";
   return buildProjectGroups(
     {
       projects: input.projects,
@@ -223,7 +226,8 @@ export function buildSidebarProjectSnapshots(
     return {
       ...representative,
       projectKey: group.key,
-      displayName: group.label,
+      displayName:
+        representative.isScratch && group.label === scratchLabel ? unfiledLabel : group.label,
       groupedProjectCount: members.length,
       environmentPresence:
         hasLocal && hasRemote ? "mixed" : hasRemote ? "remote-only" : "local-only",
