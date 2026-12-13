@@ -400,8 +400,9 @@ function SidebarControl({ showSidebar }: { readonly showSidebar: boolean }) {
           render={
             <SidebarTrigger
               variant={isSidebarVisible && stageBackdropVariant ? "media-navigation" : "ghost"}
+              // Hidden; the sidebar.toggle shortcut (mod+B) still toggles it.
               className={cn(
-                "pointer-events-auto",
+                "pointer-events-auto hidden",
                 isSidebarVisible && stageBackdropVariant && "relative top-auto translate-y-0",
               )}
               aria-label={gt`Toggle main sidebar`}
@@ -483,7 +484,7 @@ export function AppSidebarLayout({
       >
         {showSidebar ? (
           <>
-            <SidebarBrandWidthProbe isElectron={isElectron} onWidthChange={setBrandWidth} />
+            <SidebarBrandWidthProbe onWidthChange={setBrandWidth} />
             <Sidebar
               side="left"
               collapsible="offcanvas"
