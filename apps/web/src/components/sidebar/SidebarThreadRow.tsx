@@ -778,6 +778,18 @@ function ThreadRenameInput(props: {
   );
 }
 
+// The row's accessible name already carries the "Unread" status label.
+function UnreadDot() {
+  // Icon-sized box so the dot centers on the row's 14px icons.
+  return (
+    <span aria-hidden className="inline-flex size-3.5 shrink-0 items-center justify-center">
+      <span className="relative size-[7px] rounded-full bg-current">
+        <span className="absolute inset-0 rounded-full bg-current opacity-0 motion-safe:animate-unread-ping" />
+      </span>
+    </span>
+  );
+}
+
 /** Lines joined into one keep a spacer only where it separates two items. */
 function withoutStraySpacers(tokens: ReadonlyArray<SidebarRowToken>) {
   return tokens.filter(
@@ -971,9 +983,9 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
                       }
                     : isUnread
                       ? {
-                          label: gt({ context: "thread status" })`Done`,
+                          label: gt({ context: "thread status: finished, not seen yet" })`Unread`,
                           kind: "done" as const,
-                          className: "text-success-foreground",
+                          className: "text-[oklch(0.6133_0.1011_202.85)]",
                         }
                       : null;
   const topStatus =
@@ -1504,7 +1516,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
         {/* Not a live region: a collapsed sidebar is inert, so
             BackgroundThreadAnnouncer and the open thread's
             timeline speak status changes instead. */}
-        {topStatus.label}
+        {topStatus.kind === "done" ? <UnreadDot /> : topStatus.label}
         {status === "preparing" || status === "working" ? (
           <span aria-hidden>
             <WorkingDuration
@@ -1919,7 +1931,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
                         topStatus.className,
                       )}
                     >
-                      {topStatus.label}
+                      {topStatus.kind === "done" ? <UnreadDot /> : topStatus.label}
                     </span>
                   ) : outline ? null : (
                     <span className="text-xs">
