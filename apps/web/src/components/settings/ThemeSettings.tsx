@@ -23,6 +23,7 @@ import {
   type ThemeAppearance,
   type ThemeDefinition,
   type ThemeHalves,
+  ANYSPHERE_CODE_THEME,
   T3_CHAT_THEME,
   EMBER_THEME,
   GROVE_THEME,
@@ -62,6 +63,7 @@ const MAINTAINER_THEMES: ReadonlyArray<ThemeDefinition> = [
   OCEAN_THEME,
   EMBER_THEME,
   IRIS_THEME,
+  ANYSPHERE_CODE_THEME,
 ];
 
 function collectionVariantLabels(themes: ReadonlyArray<ThemeDefinition>): ReadonlyArray<string> {
@@ -807,7 +809,11 @@ export function ThemeLibrary({
                 initialAppearance,
               })
             }
-            onUse={() => persistTheme(maintainerTheme.id)}
+            onUse={() => {
+              const half = singleAppearanceOf(maintainerTheme);
+              if (half === null) persistTheme(maintainerTheme.id);
+              else assignHalf(half, maintainerTheme.id);
+            }}
             onUseMode={handlePairPick(maintainerTheme.id)}
             theme={card}
           />
