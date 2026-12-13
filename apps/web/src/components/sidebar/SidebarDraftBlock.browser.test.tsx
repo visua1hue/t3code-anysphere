@@ -25,8 +25,8 @@ function DraftBlock(props: {
       routeDraftComposer={routeDraftComposer}
       terminalLabels={terminalLabels}
       jumpLabelByDraftId={null}
-      projectByKey={new Map()}
       projectDisplayNameByKey={props.projectDisplayNameByKey ?? new Map()}
+      environmentLabelById={new Map()}
       routeDraftId={routeDraftId}
       layout={DEFAULT_SIDEBAR_ROW_LAYOUT}
       onNavigateToDraft={vi.fn()}
