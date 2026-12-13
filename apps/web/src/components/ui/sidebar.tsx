@@ -257,8 +257,10 @@ function SidebarProvider({
             {
               "--sidebar-width": SIDEBAR_WIDTH,
               "--sidebar-width-icon": SIDEBAR_WIDTH_ICON,
-              // The sidebar toggle button is hidden, so titlebar content starts where it sat.
-              "--workspace-titlebar-content-left": "var(--workspace-controls-left)",
+              // The sidebar toggle button is hidden, so titlebar content starts where its glyph sat,
+              // on the sidebar's icon column.
+              "--workspace-titlebar-content-left":
+                "calc(var(--workspace-controls-left) + (var(--workspace-titlebar-control-size) - 1rem) / 2)",
               ...style,
             } as React.CSSProperties
           }
