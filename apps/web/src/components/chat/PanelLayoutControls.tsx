@@ -1,4 +1,5 @@
 import {
+  EllipsisIcon,
   PanelBottomIcon,
   PanelRightIcon,
   SquareMenuIcon,
@@ -6,7 +7,7 @@ import {
   Minimize2Icon,
 } from "lucide-react";
 import { useGT } from "gt-react";
-import { memo, type ReactNode, useLayoutEffect, useRef } from "react";
+import { memo, type ReactNode, useLayoutEffect, useRef, useState } from "react";
 
 import { cn } from "~/lib/utils";
 import { useOwnerWindow } from "~/lib/ownerWindow";
@@ -170,6 +171,54 @@ export const PanelLayoutControls = memo(function PanelLayoutControls({
     </div>
   );
 });
+
+/**
+ * This fork folds the panel toggles behind a ⋯ toggle, with `leading` (the open-in-editor
+ * picker) always shown. Starts folded on every mount; the toggles' shortcuts still work.
+ */
+export function CollapsiblePanelControls({
+  leading,
+  children,
+}: {
+  leading?: ReactNode;
+  children: ReactNode;
+}) {
+  const gt = useGT();
+  const [expanded, setExpanded] = useState(false);
+  const label = expanded ? gt`Hide panel controls` : gt`Show panel controls`;
+  return (
+    <div className="flex h-full shrink-0 items-center gap-1 [-webkit-app-region:no-drag]">
+      {leading}
+      {/* Grid 0fr→1fr animates to the toggles' own width; no measured max-width. */}
+      <div
+        className={cn(
+          "grid h-full transition-[grid-template-columns,opacity] duration-200 ease-out motion-reduce:transition-none",
+          expanded ? "grid-cols-[1fr] opacity-100" : "grid-cols-[0fr] opacity-0",
+        )}
+        inert={!expanded}
+      >
+        <div className="flex min-w-0 overflow-hidden">{children}</div>
+      </div>
+      <SharedTooltipTrigger
+        render={
+          <Toggle
+            className="shrink-0 [-webkit-app-region:no-drag]"
+            pressed={expanded}
+            onPressedChange={setExpanded}
+            aria-label={label}
+            aria-expanded={expanded}
+            variant="ghost"
+            size="sm"
+          >
+            <EllipsisIcon className="size-4" />
+          </Toggle>
+        }
+        label={label}
+        side="bottom"
+      />
+    </div>
+  );
+}
 
 export const RightPanelMaximizeControl = memo(function RightPanelMaximizeControl({
   maximized,

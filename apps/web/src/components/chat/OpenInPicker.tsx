@@ -80,6 +80,7 @@ export const OpenInPicker = memo(function OpenInPicker({
   openInCwdIsFile = false,
   presentation = "toolbar",
   compact = false,
+  showLabel = false,
   enableShortcut = true,
   displayMode = "toolbar",
   fileManagerAction = "open",
@@ -91,6 +92,8 @@ export const OpenInPicker = memo(function OpenInPicker({
   openInCwdIsFile?: boolean;
   presentation?: "toolbar" | "menu";
   compact?: boolean;
+  /** Toolbar only: show "Open in <editor>" at any width, not only in a wide header. */
+  showLabel?: boolean;
   enableShortcut?: boolean;
   displayMode?: "toolbar" | "panel";
   fileManagerAction?: FileManagerAction;
@@ -158,11 +161,12 @@ export const OpenInPicker = memo(function OpenInPicker({
   const backgroundThread = use(BackgroundThreadContext);
   const options = resolveOpenInOptions(navigator.platform, effectiveEditors, messages);
   const primaryOption = options.find(({ value }) => value === preferredEditor) ?? null;
-  const primaryLabel = isPanel
-    ? primaryOption
-      ? gt`Open in ${{ editor: primaryOption.label }}`
-      : gt`Open in editor`
-    : gt({ context: "verb, opens the project in the preferred editor" })`Open`;
+  const primaryLabel =
+    isPanel || showLabel
+      ? primaryOption
+        ? gt`Open in ${{ editor: primaryOption.label }}`
+        : gt`Open in editor`
+      : gt({ context: "verb, opens the project in the preferred editor" })`Open`;
 
   const unavailableReason =
     remote.mode === "remote-unavailable"
@@ -296,7 +300,9 @@ export const OpenInPicker = memo(function OpenInPicker({
         className={cn(
           compact
             ? "sr-only"
-            : "sr-only @3xl/header-actions:not-sr-only @3xl/header-actions:ml-0.5",
+            : showLabel
+              ? "ml-0.5"
+              : "sr-only @3xl/header-actions:not-sr-only @3xl/header-actions:ml-0.5",
           isPanel && cn("not-sr-only ml-0 min-w-0 truncate", THREAD_DETAILS_PANEL_LABEL_CLASS),
         )}
       >
@@ -317,7 +323,9 @@ export const OpenInPicker = memo(function OpenInPicker({
       {isPanel ? (
         <span aria-hidden="true" className={THREAD_DETAILS_PANEL_SPLIT_SEPARATOR_CLASS} />
       ) : (
-        <GroupSeparator {...(!compact ? { className: "hidden @3xl/header-actions:block" } : {})} />
+        <GroupSeparator
+          {...(!compact && !showLabel ? { className: "hidden @3xl/header-actions:block" } : {})}
+        />
       )}
       <Menu open={menuOpen} onOpenChange={setMenuOpen}>
         <SharedTooltipTrigger
