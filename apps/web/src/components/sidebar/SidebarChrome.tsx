@@ -145,16 +145,18 @@ function SidebarBrandMark({ onBackdrop }: { onBackdrop: boolean }) {
 }
 
 function SidebarUtilityItem({
+  className,
   icon,
   label,
   onClick,
 }: {
+  className?: string;
   icon: ReactNode;
   label: string;
   onClick: () => void;
 }) {
   return (
-    <SidebarMenuItem className="shrink-0">
+    <SidebarMenuItem className={cn("shrink-0", className)}>
       <SharedTooltipTrigger
         render={
           <SidebarMenuButton aria-label={label} onClick={onClick} size="icon">
@@ -225,21 +227,6 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
         </SidebarMenuItem>
       ) : (
         <>
-          <SidebarUtilityItem
-            icon={
-              <>
-                <SettingsIcon />
-                {hasMcpFailures ? (
-                  <span
-                    aria-hidden
-                    className="absolute right-1 top-1 size-2 rounded-full bg-warning ring-2 ring-sidebar"
-                  />
-                ) : null}
-              </>
-            }
-            label={gt`Settings`}
-            onClick={handleSettingsClick}
-          />
           {pullRequestsSupported && !hiddenEntries.includes("pullRequests") ? (
             <SidebarUtilityItem
               icon={<PullRequestGlyph.pullRequest />}
@@ -265,6 +252,25 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
       )}
       <SidebarThreadUndoNotice />
       <SidebarUpdatePill />
+      {isOnUtilityPage ? null : (
+        <SidebarUtilityItem
+          // Whichever right-side item comes first takes the auto margin; two would split the space.
+          className="ml-auto [[data-sidebar-update]+&]:ml-0"
+          icon={
+            <>
+              <SettingsIcon />
+              {hasMcpFailures ? (
+                <span
+                  aria-hidden
+                  className="absolute right-1 top-1 size-2 rounded-full bg-warning ring-2 ring-sidebar"
+                />
+              ) : null}
+            </>
+          }
+          label={gt`Settings`}
+          onClick={handleSettingsClick}
+        />
+      )}
     </SidebarMenu>
   );
 });
