@@ -9,7 +9,7 @@ function Kbd({
 }: React.ComponentProps<"kbd"> & {
   /** `outline` draws a physical key, so the hint stays distinct inside surrounding text.
    * `compact` is a smaller bare key for a whole shortcut inside a field. Inside a
-   * `group/kbd` button it fills with the sidebar border gray on hover. */
+   * `group/kbd` element it fills with the sidebar border gray on hover. */
   variant?: "default" | "outline" | "compact";
 }) {
   return (
