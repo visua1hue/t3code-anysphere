@@ -1002,7 +1002,6 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
         }
       : runStatus;
   const isWokeStatus = topStatus?.kind === "woke";
-  const isUnreadStatus = topStatus?.kind === "done";
 
   const branchMismatch = resolveLocalCheckoutBranchMismatch({
     effectiveEnvMode: thread.worktreePath === null ? "local" : "worktree",
@@ -1265,15 +1264,12 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
         shouldRecede ? "font-normal" : "font-medium",
         isRegeneratingTitle
           ? "relative truncate text-muted-foreground"
-          : cn(
-              variant !== "slim"
-                ? cn(
-                    titleWraps ? "line-clamp-2 break-words whitespace-normal" : "truncate",
-                    "text-sidebar-foreground",
-                  )
-                : "truncate text-foreground",
-              isUnreadStatus && "text-unread-foreground",
-            ),
+          : variant !== "slim"
+            ? cn(
+                titleWraps ? "line-clamp-2 break-words whitespace-normal" : "truncate",
+                "text-sidebar-foreground",
+              )
+            : "truncate text-foreground",
       )}
       dir={textDirection(thread.title)}
     >
