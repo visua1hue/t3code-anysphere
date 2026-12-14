@@ -40,7 +40,6 @@ import { primaryServerKeybindingsAtom } from "../../state/server";
 import { useAtomValue } from "@effect/atom-react";
 import { useOrchestrationCommand } from "../../state/use-orchestration-command";
 import { readEnvironmentScope, useEnvironmentScope } from "../../state/session";
-import { ProjectFavicon } from "../ProjectFavicon";
 import {
   WorkspaceBreadcrumb,
   WorkspaceBreadcrumbItem,
@@ -275,17 +274,12 @@ export const ChatHeader = memo(function ChatHeader({
     }
   };
   const projectLabel = activeProject ? (
-    <>
-      {activeProject.isScratch ? null : (
-        <ProjectFavicon project={activeProject} className="size-3.5" />
-      )}
-      <MiddleTruncate
-        data-slot="workspace-breadcrumb-text"
-        value={activeProjectName ?? ""}
-        showTitle={false}
-        variant="cap-aligned"
-      />
-    </>
+    <MiddleTruncate
+      data-slot="workspace-breadcrumb-text"
+      value={activeProjectName ?? ""}
+      showTitle={false}
+      variant="cap-aligned"
+    />
   ) : null;
   return (
     <div
@@ -306,7 +300,7 @@ export const ChatHeader = memo(function ChatHeader({
               {onNewThreadInProject === undefined ? (
                 <SharedTooltipTrigger
                   render={
-                    <span className="inline-flex min-w-0 max-w-full items-center gap-1.5 text-muted-foreground" />
+                    <span className="inline-flex min-w-0 max-w-full items-center text-muted-foreground" />
                   }
                   label={activeProjectName}
                 >
@@ -319,7 +313,7 @@ export const ChatHeader = memo(function ChatHeader({
                       type="button"
                       aria-label={gt`New thread in ${{ project: activeProjectName }}`}
                       onClick={onNewThreadInProject}
-                      className="inline-flex min-w-0 max-w-full cursor-pointer items-center gap-1.5 rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                      className="inline-flex min-w-0 max-w-full cursor-pointer items-center rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                     />
                   }
                   label={
