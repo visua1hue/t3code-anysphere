@@ -1261,15 +1261,16 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
       className={cn(
         "min-w-0 text-start text-sm transition-opacity motion-reduce:transition-none",
         sidebarRowItemFlexClassName({ id: "title", form: null, key: "title" }, titleStretches),
-        shouldRecede ? "font-normal" : "font-medium",
+        // Recede by color, not weight: a weight change reflows the glyphs when the row is selected.
+        "font-medium",
         isRegeneratingTitle
           ? "relative truncate text-muted-foreground"
           : variant !== "slim"
             ? cn(
                 titleWraps ? "line-clamp-2 break-words whitespace-normal" : "truncate",
-                "text-sidebar-foreground",
+                shouldRecede ? "text-sidebar-muted-foreground" : "text-sidebar-foreground",
               )
-            : "truncate text-foreground",
+            : cn("truncate", shouldRecede ? "text-muted-foreground" : "text-foreground"),
       )}
       dir={textDirection(thread.title)}
     >
