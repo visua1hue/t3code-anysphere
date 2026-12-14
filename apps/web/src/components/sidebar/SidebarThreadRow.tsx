@@ -783,7 +783,7 @@ function UnreadDot() {
   // Icon-sized box so the dot centers on the row's 14px icons.
   return (
     <span aria-hidden className="inline-flex size-3.5 shrink-0 items-center justify-center">
-      <span className="relative size-[7px] rounded-full bg-current">
+      <span className="relative size-2 rounded-full bg-current">
         <span className="absolute inset-0 rounded-full bg-current opacity-0 motion-safe:animate-unread-ping" />
       </span>
     </span>
@@ -985,7 +985,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
                       ? {
                           label: gt({ context: "thread status: finished, not seen yet" })`Unread`,
                           kind: "done" as const,
-                          className: "text-[oklch(0.6133_0.1011_202.85)]",
+                          className: "text-unread",
                         }
                       : null;
   const topStatus =
@@ -1002,6 +1002,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
         }
       : runStatus;
   const isWokeStatus = topStatus?.kind === "woke";
+  const isUnreadStatus = topStatus?.kind === "done";
 
   const branchMismatch = resolveLocalCheckoutBranchMismatch({
     effectiveEnvMode: thread.worktreePath === null ? "local" : "worktree",
@@ -1264,12 +1265,15 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
         shouldRecede ? "font-normal" : "font-medium",
         isRegeneratingTitle
           ? "relative truncate text-muted-foreground"
-          : variant !== "slim"
-            ? cn(
-                titleWraps ? "line-clamp-2 break-words whitespace-normal" : "truncate",
-                "text-sidebar-foreground",
-              )
-            : "truncate text-foreground",
+          : cn(
+              variant !== "slim"
+                ? cn(
+                    titleWraps ? "line-clamp-2 break-words whitespace-normal" : "truncate",
+                    "text-sidebar-foreground",
+                  )
+                : "truncate text-foreground",
+              isUnreadStatus && "text-unread-foreground",
+            ),
       )}
       dir={textDirection(thread.title)}
     >
