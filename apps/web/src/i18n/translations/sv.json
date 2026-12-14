@@ -10165,6 +10165,8 @@
   "c8931991393ed6ef": ["Växla högerpanelen (", ["shortcut"], ")"],
   "b2ee4206eda4da66": "Växla högerpanelen",
   "43d344f85cc9b2ba": "Högerpanelen är inte tillgänglig",
+  "5978db90c74d465e": "Dölj panelkontroller",
+  "ac3221b3d7cfc0d4": "Visa panelkontroller",
   "38e8614f6df6aa4e": "Återställ panelens storlek",
   "c49793ad30124210": "Maximera panelen",
   "624adfca6a962529": ["Återställ panelens storlek (", ["shortcut"], ")"],
@@ -21257,8 +21259,6 @@
   "a294d1740aa48375": "Tryck på kortkommando…",
   "9648647691fbd9e4": "Ändra kortkommando",
   "5d79960ab601b701": "Välj kortkommando",
-  "2fbd421139ce3c29": "Gå tillbaka",
-  "c4828c33d09ed09c": "Gå framåt",
   "18600b36873c0a35": "T3 Code start",
   "aba2fe3ecdb4e1ed": [
     [
@@ -21337,8 +21337,6 @@
   "ec7b0cdfbad3781b": "Senaste sökningar",
   "864ca44018ff0359": "Rensa sökhistorik",
   "fb3e47fd490abb12": "Rensa trådsökningen",
-  "dc86c8aff6df73a3": ["Ny tråd i aktuellt projekt: Shift+klick (", ["shortcut"], ")"],
-  "632c589328065f7f": "Ny tråd i aktuellt projekt: Shift+klick",
   "0470729a34dd357e": [
     "Använder ",
     ["usage"],

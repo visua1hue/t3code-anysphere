@@ -10245,6 +10245,8 @@
   "c8931991393ed6ef": ["Alternar painel direito (", ["shortcut"], ")"],
   "b2ee4206eda4da66": "Alternar painel direito",
   "43d344f85cc9b2ba": "O painel direito não está disponível",
+  "5978db90c74d465e": "Ocultar controles do painel",
+  "ac3221b3d7cfc0d4": "Mostrar controles do painel",
   "38e8614f6df6aa4e": "Restaurar tamanho do painel",
   "c49793ad30124210": "Maximizar painel",
   "624adfca6a962529": ["Restaurar tamanho do painel (", ["shortcut"], ")"],
@@ -21389,8 +21391,6 @@
   "a294d1740aa48375": "Pressione o atalho…",
   "9648647691fbd9e4": "Alterar atalho",
   "5d79960ab601b701": "Escolher atalho",
-  "2fbd421139ce3c29": "Voltar",
-  "c4828c33d09ed09c": "Avançar",
   "18600b36873c0a35": "Início do T3 Code",
   "aba2fe3ecdb4e1ed": [
     [
@@ -21470,8 +21470,6 @@
   "ec7b0cdfbad3781b": "Pesquisas recentes",
   "864ca44018ff0359": "Limpar histórico de pesquisa",
   "fb3e47fd490abb12": "Limpar pesquisa de threads",
-  "dc86c8aff6df73a3": ["Nova thread no projeto atual: Shift+clique (", ["shortcut"], ")"],
-  "632c589328065f7f": "Nova thread no projeto atual: Shift+clique",
   "0470729a34dd357e": [
     "Usando ",
     ["usage"],

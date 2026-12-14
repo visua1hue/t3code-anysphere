@@ -10051,6 +10051,8 @@
   "c8931991393ed6ef": ["Toggle right panel (", ["shortcut"], ")"],
   "b2ee4206eda4da66": "Toggle right panel",
   "43d344f85cc9b2ba": "Right panel is unavailable",
+  "5978db90c74d465e": "Hide panel controls",
+  "ac3221b3d7cfc0d4": "Show panel controls",
   "38e8614f6df6aa4e": "Restore panel size",
   "c49793ad30124210": "Maximize panel",
   "624adfca6a962529": ["Restore panel size (", ["shortcut"], ")"],
@@ -21101,8 +21103,6 @@
   "a294d1740aa48375": "Press shortcut…",
   "9648647691fbd9e4": "Change shortcut",
   "5d79960ab601b701": "Choose shortcut",
-  "2fbd421139ce3c29": "Go back",
-  "c4828c33d09ed09c": "Go forward",
   "18600b36873c0a35": "T3 Code home",
   "aba2fe3ecdb4e1ed": [
     [
@@ -21181,8 +21181,6 @@
   "ec7b0cdfbad3781b": "Recent searches",
   "864ca44018ff0359": "Clear search history",
   "fb3e47fd490abb12": "Clear thread search",
-  "dc86c8aff6df73a3": ["New thread in current project: Shift+click (", ["shortcut"], ")"],
-  "632c589328065f7f": "New thread in current project: Shift+click",
   "0470729a34dd357e": [
     "Using ",
     ["usage"],

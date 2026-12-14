@@ -10275,6 +10275,8 @@
   "c8931991393ed6ef": ["Afficher/masquer le panneau de droite (", ["shortcut"], ")"],
   "b2ee4206eda4da66": "Afficher/masquer le panneau de droite",
   "43d344f85cc9b2ba": "Le panneau de droite est indisponible",
+  "5978db90c74d465e": "Masquer les commandes du panneau",
+  "ac3221b3d7cfc0d4": "Afficher les commandes du panneau",
   "38e8614f6df6aa4e": "Rétablir la taille du panneau",
   "c49793ad30124210": "Agrandir le panneau",
   "624adfca6a962529": ["Rétablir la taille du panneau (", ["shortcut"], ")"],
@@ -21481,8 +21483,6 @@
   "a294d1740aa48375": "Appuyez sur le raccourci…",
   "9648647691fbd9e4": "Changer le raccourci",
   "5d79960ab601b701": "Choisir un raccourci",
-  "2fbd421139ce3c29": "Revenir en arrière",
-  "c4828c33d09ed09c": "Avancer",
   "18600b36873c0a35": "Accueil T3 Code",
   "aba2fe3ecdb4e1ed": [
     [
@@ -21562,8 +21562,6 @@
   "ec7b0cdfbad3781b": "Recherches récentes",
   "864ca44018ff0359": "Effacer l'historique de recherche",
   "fb3e47fd490abb12": "Effacer la recherche de fils",
-  "dc86c8aff6df73a3": ["Nouveau fil dans le projet actuel : Shift+clic (", ["shortcut"], ")"],
-  "632c589328065f7f": "Nouveau fil dans le projet actuel : Shift+clic",
   "0470729a34dd357e": [
     "Utilise ",
     ["usage"],

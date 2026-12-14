@@ -10302,6 +10302,8 @@
   "c8931991393ed6ef": ["Rechtes Panel umschalten (", ["shortcut"], ")"],
   "b2ee4206eda4da66": "Rechtes Panel umschalten",
   "43d344f85cc9b2ba": "Rechtes Panel ist nicht verfügbar",
+  "5978db90c74d465e": "Panel-Steuerelemente ausblenden",
+  "ac3221b3d7cfc0d4": "Panel-Steuerelemente einblenden",
   "38e8614f6df6aa4e": "Panelgröße wiederherstellen",
   "c49793ad30124210": "Panel maximieren",
   "624adfca6a962529": ["Panelgröße wiederherstellen (", ["shortcut"], ")"],
@@ -21449,8 +21451,6 @@
   "a294d1740aa48375": "Tastenkürzel drücken…",
   "9648647691fbd9e4": "Tastenkürzel ändern",
   "5d79960ab601b701": "Tastenkürzel wählen",
-  "2fbd421139ce3c29": "Zurück",
-  "c4828c33d09ed09c": "Vorwärts",
   "18600b36873c0a35": "T3-Code-Startseite",
   "aba2fe3ecdb4e1ed": [
     [
@@ -21530,8 +21530,6 @@
   "ec7b0cdfbad3781b": "Letzte Suchanfragen",
   "864ca44018ff0359": "Suchverlauf löschen",
   "fb3e47fd490abb12": "Thread-Suche leeren",
-  "dc86c8aff6df73a3": ["Neuer Thread im aktuellen Projekt: Shift+Klick (", ["shortcut"], ")"],
-  "632c589328065f7f": "Neuer Thread im aktuellen Projekt: Shift+Klick",
   "0470729a34dd357e": [
     "Belegt ",
     ["usage"],

@@ -10204,6 +10204,8 @@
   "c8931991393ed6ef": ["Mostrar u ocultar el panel derecho (", ["shortcut"], ")"],
   "b2ee4206eda4da66": "Mostrar u ocultar el panel derecho",
   "43d344f85cc9b2ba": "El panel derecho no está disponible",
+  "5978db90c74d465e": "Ocultar controles del panel",
+  "ac3221b3d7cfc0d4": "Mostrar controles del panel",
   "38e8614f6df6aa4e": "Restaurar el tamaño del panel",
   "c49793ad30124210": "Maximizar el panel",
   "624adfca6a962529": ["Restaurar el tamaño del panel (", ["shortcut"], ")"],
@@ -21360,8 +21362,6 @@
   "a294d1740aa48375": "Pulsa el atajo…",
   "9648647691fbd9e4": "Cambiar atajo",
   "5d79960ab601b701": "Elegir atajo",
-  "2fbd421139ce3c29": "Atrás",
-  "c4828c33d09ed09c": "Adelante",
   "18600b36873c0a35": "Inicio de T3 Code",
   "aba2fe3ecdb4e1ed": [
     [
@@ -21441,8 +21441,6 @@
   "ec7b0cdfbad3781b": "Búsquedas recientes",
   "864ca44018ff0359": "Borrar historial de búsqueda",
   "fb3e47fd490abb12": "Borrar búsqueda de hilos",
-  "dc86c8aff6df73a3": ["Nuevo hilo en el proyecto actual: Shift+clic (", ["shortcut"], ")"],
-  "632c589328065f7f": "Nuevo hilo en el proyecto actual: Shift+clic",
   "0470729a34dd357e": [
     "Usa ",
     ["usage"],
